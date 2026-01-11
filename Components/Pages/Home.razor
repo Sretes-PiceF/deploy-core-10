@@ -1,0 +1,41 @@
+﻿@page "/"
+@using BlazorApp.Services
+@inject CounterService CounterService
+@implements IDisposable
+@rendermode InteractiveServer
+
+<PageTitle>Elegant Home</PageTitle>
+
+<div class="container py-5">
+    <div class="modern-card">
+        <h1 style="font-weight: 800; font-size: 3.5rem; margin-bottom: 1rem;">Premium Dashboard</h1>
+        <p style="font-size: 1.2rem; color: rgba(255,255,255,0.7); max-width: 600px;">
+            Explore the seamless state management and modern aesthetics of this Blazor application.
+        </p>
+
+        <div style="margin: 3rem 0; padding: 2rem; background: rgba(0,0,0,0.2); border-radius: 20px;">
+            <h3 style="font-weight: 600;">Global Counter Status</h3>
+            <div class="counter-display" style="font-size: 4rem;">
+                @CounterService.CurrentCount
+            </div>
+            <p>If you change this in the <a href="/counter" style="color: var(--primary-light);">Counter Page</a>, it will update here instantly.</p>
+        </div>
+
+        <div class="d-flex gap-3">
+            <a href="/login" class="btn-modern" style="text-decoration: none;">Try New Login</a>
+            <a href="/counter" class="btn-modern btn-outline" style="text-decoration: none;">Go to Counter</a>
+        </div>
+    </div>
+</div>
+
+@code {
+    protected override void OnInitialized()
+    {
+        CounterService.OnChange += StateHasChanged;
+    }
+
+    public void Dispose()
+    {
+        CounterService.OnChange -= StateHasChanged;
+    }
+}

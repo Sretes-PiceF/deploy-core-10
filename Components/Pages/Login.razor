@@ -1,0 +1,53 @@
+@page "/login"
+@inject NavigationManager Nav
+@rendermode InteractiveServer
+
+<PageTitle>Login - Elegant</PageTitle>
+
+<div class="login-container">
+    <div class="modern-card login-box">
+        <h2 style="text-align: center; margin-bottom: 2rem; font-weight: 800;">Welcome Back</h2>
+        
+        <div class="input-group">
+            <label>Username</label>
+            <input type="text" placeholder="Enter your username" @bind="username" />
+        </div>
+
+        <div class="input-group">
+            <label>Password</label>
+            <input type="password" placeholder="Enter your password" @bind="password" />
+        </div>
+
+        <button class="btn-modern" style="width: 100%; margin-top: 1rem;" @onclick="HandleLogin">
+            Login
+        </button>
+        
+        <p style="text-align: center; margin-top: 1.5rem; font-size: 0.8rem; color: rgba(255,255,255,0.5);">
+            Premium Experience &copy; 2026
+        </p>
+    </div>
+</div>
+
+@if (showNotification)
+{
+    <div class="notification">
+        success login to page
+    </div>
+}
+
+@code {
+    private string username = "";
+    private string password = "";
+    private bool showNotification = false;
+
+    private async Task HandleLogin()
+    {
+        // Simple logic: any data allowed as requested
+        showNotification = true;
+        StateHasChanged();
+
+        // Wait a bit to show notification before redirecting
+        await Task.Delay(2000);
+        Nav.NavigateTo("/login-success");
+    }
+}
